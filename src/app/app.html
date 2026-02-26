@@ -14,37 +14,21 @@
     </div>
   </header>
 
-  <nav class="bg-white shadow-sm sticky top-0 z-10">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="flex gap-1 overflow-x-auto">
-        @for (tab of tabs; track tab.id) {
-          <button
-            (click)="activeTab.set(tab.id)"
-            class="px-4 py-3 text-sm font-medium cursor-pointer"
-            [class.text-blue-600]="activeTab() === tab.id"
-            [class.text-gray-500]="activeTab() !== tab.id">
-            {{ tab.label }}
-          </button>
-        }
-      </div>
-    </div>
-  </nav>
-
   <main class="max-w-7xl mx-auto px-4 py-6">
-    @switch (activeTab()) {
-      @case ('lista-viajes') {
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="3.1 — Tonelaje por Equipo de Carga">
         <app-lista-viajes />
-      }
-      @case ('reporte-tonelaje') {
+      </mat-tab>
+      <mat-tab label="3.2 — Tonelaje por Material/Hora">
         <app-reporte-tonelaje />
-      }
-      @case ('diferencia') {
+      </mat-tab>
+      <mat-tab label="3.3 — Diferencia de Tonelaje">
         <app-diferencia-tonelaje />
-      }
-      @case ('copilot') {
+      </mat-tab>
+      <mat-tab label="3.4 — Copilot Insight">
         <app-copilot-example />
-      }
-    }
+      </mat-tab>
+    </mat-tab-group>
   </main>
 
   <footer class="bg-gray-800 text-gray-400 text-center py-4 text-sm mt-8">
