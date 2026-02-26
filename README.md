@@ -1,59 +1,97 @@
-# Angular21
+# ⛏️ Mining Production Dashboard — Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Dashboard de análisis de producción minera que visualiza datos de acarreo y carga por turno. Desarrollado con **Angular 21**, **Angular Material**, **ng-apexcharts** y **Tailwind CSS v4**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🔧 Requisitos Previos
+
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
+
+| Herramienta   | Versión mínima | Verificar con         |
+|---------------|----------------|-----------------------|
+| **Node.js**   | v22+           | `node --version`      |
+| **npm**       | v11+           | `npm --version`       |
+| **Angular CLI**| v21+          | `ng version`          |
+
+---
+
+## 🚀 Instalación y Ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone <url-del-repositorio>
+cd angular21
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Iniciar el servidor de desarrollo
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+ó
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 4. Abrir en el navegador
 
-```bash
-ng generate --help
-```
+Navega a **[http://localhost:4200/](http://localhost:4200/)
 
-## Building
-
-To build the project run:
+### 5. Build de producción (opcional)
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 📊 Ejercicios Implementados
 
-```bash
-ng test
-```
+### 3.1 — Tonelaje por Equipo de Carga a Zona de Descarga
 
-## Running end-to-end tests
+![3.1 — Tonelaje por Equipo de Carga a Zona de Descarga](public/3.1.png)
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+### 3.2 — Tonelaje por Material para cada Hora del Turno
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+![3.2 — Tonelaje por Material para cada Hora del Turno](public/3.2.png)
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 3.3 — Diferencia de Tonelaje por Hora
+
+![3.3 — Diferencia de Tonelaje por Hora](public/3.3.png)
+
+---
+
+### 3.4 — Copilot Example: Comparación de Turnos
+
+![3.4 — Copilot Example](public/3.4.png)
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+| Tecnología           | Versión   | Propósito                                  |
+|---------------------|-----------|--------------------------------------------|
+| **Angular**          | 21.1.0    | Framework principal                        |
+| **Angular Material** | 21.2.0    | Componentes UI (tabla, toggle)             |
+| **ng-apexcharts**    | 2.2.0     | Gráficos interactivos (barras, donut)      |
+| **Tailwind CSS**     | 4.2.1     | Estilos utilitarios                        |
+| **TypeScript**       | 5.9.2     | Tipado estático                            |
+| **RxJS**             | 7.8.0     | Programación reactiva                      |
+| **Vitest**           | 4.0.8     | Testing unitario                           |
+
+---

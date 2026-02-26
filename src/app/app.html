@@ -1,24 +1,53 @@
-@if (userResource.isLoading()) {
-  <p>Cargando usuario...</p>
-}
-@else if (userResource.error()) {
-  <p>Error: {{ userResource.error() }}</p>
-}
-@else if (userResource.value(); as user) {
-  <div>
-    <h2>{{ user.name }}</h2>
-    <p>Email: {{ user.email }}</p>
-  </div>
-}
+<div class="min-h-screen bg-gray-100">
+  <!-- Header -->
+  <header class="bg-linear-to-r from-blue-800 to-blue-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold">⛏️ Mining Production Dashboard</h1>
+          <p class="text-blue-200 text-sm mt-1">Análisis de producción por turno — Datos de acarreo y carga</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Angular 21 - MS4M</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<button (click)="userId.set(1)">Usuario 1</button>
-<button (click)="userId.set(2)">Usuario 2</button>
-<button (click)="userResource.reload()">Recargar datos actuales</button>
+  <nav class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex gap-1 overflow-x-auto">
+        @for (tab of tabs; track tab.id) {
+          <button
+            (click)="activeTab.set(tab.id)"
+            class="px-4 py-3 text-sm font-medium cursor-pointer"
+            [class.text-blue-600]="activeTab() === tab.id"
+            [class.text-gray-500]="activeTab() !== tab.id">
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    </div>
+  </nav>
 
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    @switch (activeTab()) {
+      @case ('lista-viajes') {
+        <app-lista-viajes />
+      }
+      @case ('reporte-tonelaje') {
+        <app-reporte-tonelaje />
+      }
+      @case ('diferencia') {
+        <app-diferencia-tonelaje />
+      }
+      @case ('copilot') {
+        <app-copilot-example />
+      }
+    }
+  </main>
 
-<h1 class="text-3xl font-bold underline">
-  Hello world!
-</h1>
-
-<mat-slide-toggle>Toggle me!</mat-slide-toggle>
-
+  <footer class="bg-gray-800 text-gray-400 text-center py-4 text-sm mt-8">
+    <p>Mining Production Dashboard · Prueba Técnica · Angular 21 + Material + ApexCharts</p>
+  </footer>
+</div>

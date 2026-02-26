@@ -1,34 +1,22 @@
-import { Component, signal, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import {HttpClient} from '@angular/common/http';
-import {rxResource} from '@angular/core/rxjs-interop';
-import {MatSlideToggle} from '@angular/material/slide-toggle';
-
-
-interface user {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-}
+import { Component, signal } from '@angular/core';
+import { ListaViajesComponent } from './components/lista-viajes/lista-viajes.component';
+import { ReporteTonelajeComponent } from './components/reporte-tonelaje/reporte-tonelaje.component';
+import { DiferenciaTonelajeComponent } from './components/diferencia-tonelaje/diferencia-tonelaje.component';
+import { CopilotExampleComponent } from './components/copilot-example/copilot-example.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatSlideToggle],
+  imports: [ListaViajesComponent, ReporteTonelajeComponent, DiferenciaTonelajeComponent, CopilotExampleComponent, ReporteTonelajeComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('angular21');
+  activeTab = signal<string>('lista-viajes');
 
-  private http = inject(HttpClient);
-  userId = signal<number>(1)
-
-
-  userResource = rxResource<user, number>({
-    params: () => this.userId(),
-    stream: ({ params }) => {
-      return this.http.get<user>(`https://jsonplaceholder.typicode.com/users/${params}`);
-    }
-  });
+  tabs = [
+    { id: 'lista-viajes', label: '3.1 — Tonelaje por Equipo de Carga' },
+    { id: 'reporte-tonelaje', label: '3.2 — Tonelaje por Material/Hora' },
+    { id: 'diferencia', label: '3.3 — Diferencia de Tonelaje' },
+    { id: 'copilot', label: '3.4 — Copilot Insight' },
+  ];
 }
